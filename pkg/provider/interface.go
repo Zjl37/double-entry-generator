@@ -40,6 +40,7 @@ import (
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/spdb_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/td"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/wechat"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/utsz"
 )
 
 // Interface is the interface for the provider.
@@ -88,6 +89,8 @@ func New(name string) (Interface, error) {
 		return spdb_debit.New(), nil
 	case consts.ProviderBoc:
 		return boc.New(), nil
+	case consts.ProviderUtsz:
+		return utsz.New(), nil
 	default:
 		return nil, fmt.Errorf("Fail to create the provider for the given name %s", name)
 	}

@@ -60,4 +60,6 @@ const (
 	ProviderSpdbDebit = "spdb_debit"
 	// ProviderBoc is the name for boc provider.
 	ProviderBoc = "boc"
+	// ProviderUtsz 为深圳大学城校园一卡通之 provider
+	ProviderUtsz = "utsz"
 )

@@ -6,10 +6,10 @@ import (
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/abc_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/alipay"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/bmo"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/boc"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/bocom_credit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/bocom_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/ccb"
-	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/boc"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/citic"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/cmb"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/hsbchk"
@@ -22,6 +22,7 @@ import (
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/spdb_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/td"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/wechat"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/analyser/utsz"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/config"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/consts"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/ir"
@@ -74,6 +75,8 @@ func New(providerName string) (Interface, error) {
 		return spdb_debit.SpdbDebit{}, nil
 	case consts.ProviderBoc:
 		return boc.Boc{}, nil
+	case consts.ProviderUtsz:
+	    return utsz.Utsz{}, nil
 	default:
 		return nil, fmt.Errorf("Fail to create the analyser for the given name %s", providerName)
 	}

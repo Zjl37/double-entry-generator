@@ -1,6 +1,6 @@
 module github.com/deb-sig/double-entry-generator/v2
 
-go 1.24.0
+go 1.25.6
 
 require (
 	github.com/extrame/xls v0.0.2-0.20200426124601-4a6cf263071b

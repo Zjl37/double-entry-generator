@@ -4,10 +4,10 @@ import (
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/abc_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/alipay"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bmo"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/boc"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bocom_credit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bocom_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/ccb"
-	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/boc"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/citic"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/cmb"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/hsbchk"
@@ -20,6 +20,7 @@ import (
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/spdb_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/td"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/wechat"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/utsz"
 )
 
 // Config is the global configuration.
@@ -52,4 +53,5 @@ type Config struct {
 	AbcDebit                        *abc_debit.Config    `yaml:"abc_debit,omitempty" mapstructure:"abc_debit,omitempty"`
 	SpdbDebit                       *spdb_debit.Config   `yaml:"spdb_debit,omitempty" mapstructure:"spdb_debit,omitempty"`
 	Boc                             *boc.Config          `yaml:"boc,omitempty"`
+	Utsz                            *utsz.Config         `yaml:"utsz,omitempty"`
 }
